@@ -1,8 +1,8 @@
 // Your Blockli app extension.
 //
-// Blockli Studio adds this `src` folder to your app every time it builds the app
-// or publishes an On-Air update. The default export below lists everything the
-// extension adds:
+// Blockli Studio adds this `src` folder to your app every time it builds the app,
+// publishes an On-Air update or runs a live preview. The default export below
+// lists everything the extension adds:
 //
 // - components: custom components that go on app pages with the Custom Component
 //   block. Each one can also have its own View all screen and detail screen.

@@ -58,7 +58,11 @@ export function itemBody(item: ContentItem | null | undefined): string {
 /** The post's picture address, or "" when it has none. */
 export function itemImage(item: ContentItem | null | undefined): string {
   if (!item) return "";
-  const candidates = [item.cover, item.featured_media_url, item.image, item.thumbnail];
+  // WordPress sends the featured image in the embedded data, not on the post itself.
+  const embedded = (item as { _embedded?: Record<string, unknown> })._embedded;
+  const media = embedded?.["wp:featuredmedia"];
+  const featured = Array.isArray(media) ? (media[0] as { source_url?: unknown } | undefined)?.source_url : undefined;
+  const candidates = [featured, item.cover, item.featured_media_url, item.image, item.thumbnail];
   for (const candidate of candidates) {
     if (typeof candidate === "string" && candidate) return candidate;
     if (candidate && typeof candidate === "object") {

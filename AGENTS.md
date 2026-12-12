@@ -85,6 +85,12 @@ When you use a newer tool, raise `toolsVersion` to the version that added it
 
 ## Seeing a change in the app
 
-Live preview doesn't include extension code yet. Tell the user to create a new
-development build in Studio, or to publish an On-Air update to a build that
-already has the extension.
+Use a Live Preview from Studio's Development page. It runs Blockli's app with
+this repository's `src` on the preview's branch, and applies each pushed commit
+within about 10 seconds. With Local sync on, unpushed changes under `src/` show
+straight away; files outside `src/` are never synced. Check the preview logs
+with the Blockli Studio tools (`get_preview_logs`) after each change.
+
+When the user is done, tell them to create a test build in Studio to try it as a
+real app. A new development build is only needed when Studio says the installed
+one is out of date.

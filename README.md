@@ -5,8 +5,8 @@ your app pages, and **designs for your post types** that replace Blockli's cards
 View all screens and detail screens.
 
 You keep this code in your own repository. Each time Blockli Studio builds your
-app or publishes an On-Air update, it adds the `src` folder of your repository to
-the app. The rest of the app stays Blockli's, so template updates keep reaching
+app, publishes an On-Air update or starts a live preview, it adds the `src`
+folder of your repository to the app. The rest of the app stays Blockli's, so template updates keep reaching
 you.
 
 ## What's inside
@@ -43,8 +43,14 @@ Copy a sample to start your own, then remove the samples you don't need.
 5. **Place them on app pages.** Add a **Custom Component** block and pick
    "Latest posts (sample)", or set a **CPT Cards** or **CPT Directory** block's
    **Design** to "Sample card".
-6. **Build.** Create a development build in Studio and install it. The build's
-   progress shows a line like "Added your extension from … : 9 files".
+6. **Install a development build.** Create a development build in Studio
+   (Development page) and install it on your phone. You only need a new one
+   when Studio says so.
+7. **Preview.** On the Development page, start a **Live Preview** and open it
+   in the development build. It runs your extension's branch: each push shows
+   up within about 10 seconds.
+8. **Test build.** When you're done, create a test build. Its progress shows
+   a line like "Added your extension from … : 9 files".
 
 To try the `sample-card` design, first change `postTypes` in `src/index.ts` to a
 post type your site lists under CPT Sources.
@@ -73,9 +79,13 @@ build's credits are refunded.
   Development page, generate a token under "Connect Your Coding Agent" and add the
   Connection URL to your agent. `AGENTS.md` tells the agent how to work in this
   repository.
-- **See your changes on a phone.** Create a new development build, or publish an
-  On-Air update to a build that already has your extension. Live preview doesn't
-  include extension code yet.
+- **See your changes on a phone.** Start a Live Preview on Studio's Development
+  page. It runs your extension's branch on top of Blockli's app, and picks up
+  each push within about 10 seconds. To see changes before you push, turn on
+  **Local sync** there and run the command it shows in this repository: changes
+  to files in `src` show up straight away (other files are left out).
+- **When you're done,** create a test build to try it as a real app, then
+  release it.
 - **Installing locally.** The Blockli SDK packages are private, so `npm install`
   on your own machine can't download them, and `npm run typecheck` needs them.
   Studio checks your code when it builds.

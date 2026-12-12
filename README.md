@@ -1,0 +1,87 @@
+# Blockli extension starter
+
+Start here to add your own code to your Blockli app: **custom components** for
+your app pages, and **designs for your post types** that replace Blockli's cards,
+View all screens and detail screens.
+
+You keep this code in your own repository. Each time Blockli Studio builds your
+app or publishes an On-Air update, it adds the `src` folder of your repository to
+the app. The rest of the app stays Blockli's, so template updates keep reaching
+you.
+
+## What's inside
+
+| Name | Kind | What it shows |
+| --- | --- | --- |
+| `latest-posts` | Custom component | The site's three latest blog posts, with its own View all screen (every post) and detail screen (one post). |
+| `sample-card` | Post type design | Posts as picture cards, with its own View all and detail screens. |
+
+```
+src/
+  index.ts                         lists everything the extension adds
+  components/latest-posts/         the custom component and its two screens
+  designs/sample-card/             the post type design and its two screens
+  shared/                          helpers both samples use
+```
+
+Copy a sample to start your own, then remove the samples you don't need.
+
+## Get started
+
+1. **Make your own copy.** On GitHub, click **Use this template** and create a
+   **private** repository in your account or organization.
+2. **Create an access token** so Studio can read the repository: a fine-grained
+   GitHub token for that repository only, with **Contents: Read-only**.
+3. **Connect it in Studio.** Open your app, go to **Settings > Repository**, and in
+   the **Extension repo** card enter the repository address, the branch (usually
+   `main`) and the token.
+4. **Add your names to the site.** The block editor only offers components and
+   designs that are on your site's custom component list. Ask your coding agent
+   to add them with the Blockli app tools (`save-custom-component`), one entry per
+   name in `src/index.ts`, with the same name, label, kind, post types and
+   screens.
+5. **Place them on app pages.** Add a **Custom Component** block and pick
+   "Latest posts (sample)", or set a **CPT Cards** or **CPT Directory** block's
+   **Design** to "Sample card".
+6. **Build.** Create a development build in Studio and install it. The build's
+   progress shows a line like "Added your extension from … : 9 files".
+
+To try the `sample-card` design, first change `postTypes` in `src/index.ts` to a
+post type your site lists under CPT Sources.
+
+## Rules Studio checks
+
+- **Only `src` is added to the app.** Studio copies your repository's `src` folder
+  and nothing else, so your `package.json`, tests and settings stay out.
+- **The start file is `src/index.ts`** (or `src/index.tsx`). Its default export
+  is `defineExtension({ ... })`.
+- **Use only the Blockli tools made for extensions**, imported from
+  `@blocklienterprise/runtime` and `@blocklienterprise/core`. They keep working
+  when the app's template is updated. The app's own code isn't available to you.
+- **Use only packages the app already has**: `react`, `react-native` and the
+  Blockli packages. Studio doesn't install packages for your extension.
+- **Plain files only**: no links, at most 2000 files and 50 MB.
+- **Names** are 2 to 40 lowercase letters, digits and single hyphens, and are
+  shared by components and designs.
+
+If a rule isn't met, the build stops with a message saying what to fix, and the
+build's credits are refunded.
+
+## Working on your code
+
+- **Use a coding agent with the Blockli Studio tools.** In Studio, open your app's
+  Development page, generate a token under "Connect Your Coding Agent" and add the
+  Connection URL to your agent. `AGENTS.md` tells the agent how to work in this
+  repository.
+- **See your changes on a phone.** Create a new development build, or publish an
+  On-Air update to a build that already has your extension. Live preview doesn't
+  include extension code yet.
+- **Installing locally.** The Blockli SDK packages are private, so `npm install`
+  on your own machine can't download them, and `npm run typecheck` needs them.
+  Studio checks your code when it builds.
+
+## Keep secrets out
+
+Never put keys, passwords or tokens in this repository. Your code reaches your
+own site with the member's sign-in through the Blockli tools; secret keys for
+other services belong on your server.

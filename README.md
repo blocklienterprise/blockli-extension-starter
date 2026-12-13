@@ -57,15 +57,29 @@ post type your site lists under CPT Sources.
 
 ## Rules Studio checks
 
-- **Only `src` is added to the app.** Studio copies your repository's `src` folder
-  and nothing else, so your `package.json`, tests and settings stay out.
+- **Only `src` is added to the app**, plus the packages your `package.json`
+  lists under `dependencies`. Tests, settings and everything else stay out.
 - **The start file is `src/index.ts`** (or `src/index.tsx`). Its default export
   is `defineExtension({ ... })`.
 - **Use only the Blockli tools made for extensions**, imported from
   `@blocklienterprise/runtime` and `@blocklienterprise/core`. They keep working
   when the app's template is updated. The app's own code isn't available to you.
-- **Use only packages the app already has**: `react`, `react-native` and the
-  Blockli packages. Studio doesn't install packages for your extension.
+- **Packages.** Every app already has `react`, `react-native`, the Blockli
+  packages and a standard set of native packages (animations, gestures, SVG,
+  images, gradients, video, Lottie, sharing, camera and more), so you can import
+  them with no setup. For anything else, add it to `dependencies` in your
+  `package.json` with a version range, e.g. `"date-fns": "^4.1.0"`, and Studio
+  installs it:
+  - packages from the npm registry only (no git, web or local sources);
+  - `react`, `react-native`, `expo` and the Blockli packages in that file are
+    only for your editor: the app's own versions are always used;
+  - a JavaScript-only package works in On-Air updates and live previews straight
+    away;
+  - a package with native code needs a new app build, and a new development
+    build for live previews, before it works. Studio tells you when. Its config
+    plugin settings (such as permission text) go under
+    `"blockli": { "plugins": [...] }` in your `package.json`;
+  - at most 40 packages.
 - **Plain files only**: no links, at most 2000 files and 50 MB.
 - **Names** are 2 to 40 lowercase letters, digits and single hyphens, and are
   shared by components and designs.

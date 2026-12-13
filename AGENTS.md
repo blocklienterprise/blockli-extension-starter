@@ -42,22 +42,95 @@ item fields or signatures from memory.
   `openViewAll({ source, postType, renderer, block })` /
   `openItem({ source, postType, renderer, itemId, item })` for posts. The app
   checks access before opening a post.
+- **Named screens** (tools 1.1): a component can have any number of its own
+  screens, `screens: { name: Component }` or
+  `screens: { name: { component, title?, headerShown? } }`. Open them with
+  `openScreen` / `pushScreen` / `replaceScreen({ component, screen, params })`.
+  `params` is plain JSON data (no functions or dates), at most 32 KB: pass ids
+  and load the rest on the screen. Screens get `{ params, settings }`
+  (`CustomComponentScreenProps`). Use them for multi-step flows: a 30-day
+  challenge (overview → day → done), onboarding (use `replaceScreen` so back
+  skips finished steps), quizzes, booking flows, story-style pages
+  (`headerShown: false`). For one list and one item page of a post type, use a
+  design's `viewAll` / `detail` instead.
+- **Launch sheet** (tools 1.1): `defineExtension({ launchSheet: { component,
+  shouldShow } })` shows a bottom sheet when the member opens the app, on the
+  home screen. The app asks `shouldShow({ storage, member, api, now })` once
+  per app start (and again on a later day), so it must cap how often the sheet
+  shows, e.g. by keeping the last day shown in `storage`. Errors and answers
+  slower than 3 seconds count as no; `component`
+  gets `{ close, navigation }`. Use it for a daily prompt, an announcement (once
+  per id), an event-day reminder, a seasonal campaign or a milestone. Never for
+  urgent messages (use push notifications) or anything shown on every open.
+
+  ```ts
+  launchSheet: {
+    component: TodaySheet,
+    async shouldShow({ storage, now }) {
+      const today = now.toISOString().slice(0, 10);
+      if ((await storage.get("campaign:lastShown")) === today) return false;
+      await storage.set("campaign:lastShown", today);
+      return true;
+    },
+  },
+  ```
+
+  A definition using `screens` or `launchSheet` sets `toolsVersion: "1.1"`.
+
+## App tools (tools 1.1)
+
+Use these instead of the app's own components, which aren't available:
+
+- `useExtensionStorage()`: `get` / `set` / `remove` JSON values (up to 64 KB per
+  key), kept per signed-in member. For "shown today", a dismissed tip, the last
+  filter chosen, a draft. Not for anything the site should know or secrets.
+- `useExtensionSheet()`: `open(content, { dismissible?, onClose? })` / `close()`
+  in Blockli's bottom sheet. For share or gift sheets, quick actions, a filter
+  picker, a confirm step.
+- `<ExtensionVideo uri poster … />`: Blockli's video player, with `autoPlay`,
+  `muted`, `loop`, `seekTo` and `onProgress` / `onPlay` / `onPause` / `onEnd`.
+- `useExtensionToast().show(message, "success" | "error" | "info")`: "Saved",
+  "Copied", "Couldn't save, try again".
+- `useExtensionMember()`: `{ signedIn, id, displayName, avatarUrl }`. Greet by
+  name, ask signed-out members to sign in before saving progress.
 
 ## Allowed imports
 
 - **Blockli:** only the tools made for extensions, from the package root:
   - `@blocklienterprise/runtime`: `useCollection`, `useDetail`, `useSiteQuery`,
     `useSiteMutation`, `useExtensionApi`, `useExtensionTheme`,
-    `useExtensionStyles`, `useExtensionNavigation`, `defineExtension`, and their
-    types;
+    `useExtensionStyles`, `useExtensionNavigation`, `useExtensionStorage`,
+    `useExtensionSheet`, `useExtensionToast`, `useExtensionMember`,
+    `ExtensionVideo`, `defineExtension`, and their types;
   - `@blocklienterprise/core`: `scaleExtensionFontSize`, the theme types, the
     navigation request types, `BLOCKLI_EXTENSION_API_VERSION`, `CptBlockData`
     and `CustomComponentBlockSettings`.
 
   Anything else from Blockli (`useBlockli`, deep imports, the app's own `@theme`,
-  `@hooks/*`, `@components/*`…) is refused at build time.
-- **Other packages:** only `react` and `react-native`. Studio doesn't install
-  packages for the extension, so anything else is missing in the app.
+  `@hooks/*`, `@components/*`, `@context/*`…) is refused at build time. Don't
+  add `@react-native-async-storage/async-storage` either: use
+  `useExtensionStorage`, which keeps each member's values apart.
+- **Packages in every app:** `react`, `react-native`,
+  `react-native-safe-area-context` and Blockli's standard native packages
+  (`get_sdk_coding_guide` with topic `extensions` lists them), for example
+  `react-native-reanimated`, `react-native-gesture-handler`, `react-native-svg`,
+  `expo-image`, `expo-linear-gradient`, `expo-video`, `lottie-react-native`,
+  `react-native-view-shot` + `expo-sharing` (shareable images), `expo-camera`.
+  Import them with no setup; use them first.
+- **Any other package:** add it to `dependencies` in this repository's
+  `package.json` with a version range (`"date-fns": "^4.1.0"`); Studio installs
+  it. Registry packages only (no git, web or local sources). Studio skips
+  `react`, `react-native`, `expo`, `@blocklienterprise/*` and
+  `@react-navigation/*` there: the app's own versions are always used (the
+  entries already in the file are only for your editor's type checks).
+  - A JavaScript-only package (`date-fns`, `zod`, `fuse.js`…) works in On-Air
+    updates and live previews straight away.
+  - A package with native code (`react-native-maps`, `expo-calendar`…) needs a
+    **new app build** and a **new development build** before it works: tell the
+    user. Put its config plugin settings (permission text) under
+    `"blockli": { "plugins": [["expo-calendar", { "calendarPermission": "…" }]] }`
+    in `package.json`.
+  - Prefer a standard or JavaScript-only package when either does the job.
 - **Inside the repo:** relative imports within `src` only.
 
 When you use a newer tool, raise `toolsVersion` to the version that added it

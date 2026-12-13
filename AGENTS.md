@@ -97,9 +97,9 @@ Use these instead of the app's own components, which aren't available:
 ## App tools (tools 1.2)
 
 - **Signed-out reads:** `useSiteQuery(path, { public: true })` or
-  `apiFetch(path, { public: true })` reads a route your plugin serves to
-  everyone, so a signed-out member still sees the content. Writes always need
-  sign-in.
+  `useExtensionApi().apiFetch(path, { public: true })` reads a route your
+  plugin serves to everyone, so a signed-out member still sees the content.
+  Writes always need sign-in.
 - **Sign in:** `useExtensionNavigation().openSignIn()` opens the app's sign-in
   screen. Put it behind a "Sign in" button on signed-out cards and screens.
 - **Post with an image:** `useExtensionNavigation().createPost({ image: { uri,

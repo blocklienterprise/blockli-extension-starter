@@ -53,6 +53,15 @@ item fields or signatures from memory.
   skips finished steps), quizzes, booking flows, story-style pages
   (`headerShown: false`). For one list and one item page of a post type, use a
   design's `viewAll` / `detail` instead.
+- **Full-screen screens**: a named screen with `headerShown: false` opens over
+  the whole app, with no app header and no tab bar.
+  - The app draws nothing around it, so give it its own close or back button,
+    and keep it clear of the notch and the bottom edge
+    (`react-native-safe-area-context`).
+  - Only named screens can be full screen; a design's `viewAll` / `detail`
+    always keep the app header and tab bar.
+  - Apps built before 13 December 2026 hide the header but still show the tab
+    bar, until the app has a new build.
 - **Launch sheet** (tools 1.1): `defineExtension({ launchSheet: { component,
   shouldShow } })` shows a bottom sheet when the member opens the app, on the
   home screen. The app asks `shouldShow({ storage, member, api, now })` once

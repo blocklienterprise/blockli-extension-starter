@@ -66,7 +66,7 @@ post type your site lists under CPT Sources.
   when the app's template is updated. The app's own code isn't available to you.
 - **Packages.** Every app already has `react`, `react-native`, the Blockli
   packages and a standard set of native packages (animations, gestures, SVG,
-  images, gradients, video, Lottie, sharing, camera and more), so you can import
+  images, gradients, video, sharing, camera and more), so you can import
   them with no setup. For anything else, add it to `dependencies` in your
   `package.json` with a version range, e.g. `"date-fns": "^4.1.0"`, and Studio
   installs it:

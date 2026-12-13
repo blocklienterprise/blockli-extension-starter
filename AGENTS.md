@@ -94,6 +94,25 @@ Use these instead of the app's own components, which aren't available:
 - `useExtensionMember()`: `{ signedIn, id, displayName, avatarUrl }`. Greet by
   name, ask signed-out members to sign in before saving progress.
 
+## App tools (tools 1.2)
+
+- **Signed-out reads:** `useSiteQuery(path, { public: true })` or
+  `useExtensionApi().apiFetch(path, { public: true })` reads a route your
+  plugin serves to everyone, so a signed-out member still sees the content.
+  Writes always need sign-in.
+- **Sign in:** `useExtensionNavigation().openSignIn()` opens the app's sign-in
+  screen. Put it behind a "Sign in" button on signed-out cards and screens.
+- **Post with an image:** `useExtensionNavigation().createPost({ image: { uri,
+  name?, mimeType? } })` opens the app's Create Post screen with the image
+  attached; the member chooses their feed or a group and adds text. Capture a
+  view with `react-native-view-shot` for `uri`. A signed-out member is sent to
+  sign in.
+- **Video without the centre button:** `<ExtensionVideo tapOverlay={false} />`
+  hides the centred play/pause button, for story pages where taps move between
+  pages.
+
+Code using any of these sets `toolsVersion: "1.2"`.
+
 ## Allowed imports
 
 - **Blockli:** only the tools made for extensions, from the package root:
@@ -114,7 +133,7 @@ Use these instead of the app's own components, which aren't available:
   `react-native-safe-area-context` and Blockli's standard native packages
   (`get_sdk_coding_guide` with topic `extensions` lists them), for example
   `react-native-reanimated`, `react-native-gesture-handler`, `react-native-svg`,
-  `expo-image`, `expo-linear-gradient`, `expo-video`, `lottie-react-native`,
+  `expo-image`, `expo-linear-gradient`, `expo-video`,
   `react-native-view-shot` + `expo-sharing` (shareable images), `expo-camera`.
   Import them with no setup; use them first.
 - **Any other package:** add it to `dependencies` in this repository's
@@ -125,7 +144,8 @@ Use these instead of the app's own components, which aren't available:
   entries already in the file are only for your editor's type checks).
   - A JavaScript-only package (`date-fns`, `zod`, `fuse.js`…) works in On-Air
     updates and live previews straight away.
-  - A package with native code (`react-native-maps`, `expo-calendar`…) needs a
+  - A package with native code (`react-native-maps`, `expo-calendar`,
+    `lottie-react-native`…) needs a
     **new app build** and a **new development build** before it works: tell the
     user. Put its config plugin settings (permission text) under
     `"blockli": { "plugins": [["expo-calendar", { "calendarPermission": "…" }]] }`

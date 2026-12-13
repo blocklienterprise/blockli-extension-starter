@@ -133,7 +133,7 @@ Code using any of these sets `toolsVersion: "1.2"`.
   `react-native-safe-area-context` and Blockli's standard native packages
   (`get_sdk_coding_guide` with topic `extensions` lists them), for example
   `react-native-reanimated`, `react-native-gesture-handler`, `react-native-svg`,
-  `expo-image`, `expo-linear-gradient`, `expo-video`, `lottie-react-native`,
+  `expo-image`, `expo-linear-gradient`, `expo-video`,
   `react-native-view-shot` + `expo-sharing` (shareable images), `expo-camera`.
   Import them with no setup; use them first.
 - **Any other package:** add it to `dependencies` in this repository's
@@ -144,7 +144,8 @@ Code using any of these sets `toolsVersion: "1.2"`.
   entries already in the file are only for your editor's type checks).
   - A JavaScript-only package (`date-fns`, `zod`, `fuse.js`…) works in On-Air
     updates and live previews straight away.
-  - A package with native code (`react-native-maps`, `expo-calendar`…) needs a
+  - A package with native code (`react-native-maps`, `expo-calendar`,
+    `lottie-react-native`…) needs a
     **new app build** and a **new development build** before it works: tell the
     user. Put its config plugin settings (permission text) under
     `"blockli": { "plugins": [["expo-calendar", { "calendarPermission": "…" }]] }`

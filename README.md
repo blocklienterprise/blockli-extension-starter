@@ -104,6 +104,16 @@ build's credits are refunded.
   on your own machine can't download them, and `npm run typecheck` needs them.
   Studio checks your code when it builds.
 
+## Features that also need the site
+
+Some features need more than app code: a post type, saved settings, or tools
+your site's AI assistant can use. Put that part in a small WordPress plugin for
+your site, next to this repository. Its AI tools and the step-by-step guides
+(playbooks) the assistant follows with them are registered with
+`blockli_register_ai_tool()` and `blockli_register_ai_playbook()`: see
+[Add your own tools to the AI App Builder](https://docs.blockli.app/ai/custom-tools).
+Give the tools and playbooks a short prefix of your own, like `acme-`.
+
 ## Keep secrets out
 
 Never put keys, passwords or tokens in this repository. Your code reaches your

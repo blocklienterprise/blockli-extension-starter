@@ -139,11 +139,42 @@ refuses it, so check the tools version `get_sdk_coding_guide` (topic
 `extensions`) reports first; on older tools draw the icon with
 `react-native-svg`.
 
+## Your own APIs (tools 1.5)
+
+For data from the customer's own server (not the WordPress site), such as a
+workouts or bookings API:
+
+- Declare each server once, in a `src/shared/services.ts` you add:
+  `export const bookings = defineService({ baseUrl: "https://api.example.com/v1", auth: "none" })`.
+  The address must be https. This is the only place an address may appear.
+- Read with `useServiceQuery(service, path)` and write with
+  `useServiceMutation(service, path, method)`; the path is relative to the base
+  address (`"classes/today"`). Wrap each call in one small hook so components
+  never repeat paths. Never use `fetch`.
+- **Sign-in:** `auth: "member"` (the default) sends the member's sign-in from the
+  app's own sign-in service (such as Clerk), not the WordPress one, and the
+  service is only called while a member is signed in there. In an app where
+  members sign in with WordPress, such a service is never called and its hooks
+  return no data. So:
+  - public data: `auth: "none"`;
+  - anything about the signed-in member: a route on the site through
+    `useSiteQuery` / `useSiteMutation`, which the site's plugin checks (it can
+    call the customer's server itself).
+- Show loading, error and `unavailable` states. `unavailable` means nothing was
+  sent (a bad address or path): show a placeholder, don't hide the section.
+- Never put a secret key in the extension: anything in an app can be read out
+  of it.
+
+Code using these sets `toolsVersion: "1.5"`. An app whose template has older
+tools refuses it, so check the tools version `get_sdk_coding_guide` (topic
+`extensions`) reports first; topic `services` has the full guide.
+
 ## Allowed imports
 
 - **Blockli:** only the tools made for extensions, from the package root:
   - `@blocklienterprise/runtime`: `useCollection`, `useDetail`, `useSiteQuery`,
-    `useSiteMutation`, `useExtensionApi`, `useExtensionTheme`,
+    `useSiteMutation`, `defineService`, `useServiceQuery`, `useServiceMutation`,
+    `useExtensionApi`, `useExtensionTheme`,
     `useExtensionStyles`, `useExtensionNavigation`, `useExtensionStorage`,
     `useExtensionSheet`, `useExtensionToast`, `useExtensionMember`,
     `ExtensionVideo`, `ExtensionIcon`, `defineExtension`, and their types;
@@ -189,8 +220,9 @@ When you use a newer tool, raise `toolsVersion` to the version that added it
   hardcode colors or font names.
 - **Data:** Blockli content through `useCollection` / `useDetail`; the site's own
   REST routes through `useSiteQuery` / `useSiteMutation` or `useExtensionApi()`
-  (paths only, e.g. `"myplugin/v1/items"`). Never call the site with `fetch` or
-  write site addresses into the code.
+  (paths only, e.g. `"myplugin/v1/items"`); the customer's own server through
+  `useServiceQuery` / `useServiceMutation` with the service declared in
+  `src/shared/services.ts`. Never use `fetch` or write site addresses into the code.
 - **States:** every list and screen handles loading, error and empty.
 - **Names:** 2–40 lowercase letters, digits and single hyphens, unique across
   components and designs.

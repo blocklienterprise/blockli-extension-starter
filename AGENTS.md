@@ -122,6 +122,23 @@ Use these instead of the app's own components, which aren't available:
 
 Code using any of these sets `toolsVersion: "1.2"`.
 
+## Icons (tools 1.4)
+
+- `<ExtensionIcon name="hubline-type-paragraph-character-translate" />` draws one
+  of Blockli's app icons, the same ones the app's tab bar, More menu and Quick
+  Links use, so your screens match the rest of the app. Use it instead of
+  drawing icons by hand.
+- `name` is the icon's name as the app's icon picker shows it (the site's
+  `list-icons` AI tool also lists them). `variant="filled"` for the filled
+  style; `size` (default 24) and `color` (default: the theme's heading color).
+- Outside the app, or with a name that isn't an icon name, it keeps an empty
+  space of the same size.
+
+Code using it sets `toolsVersion: "1.4"`. An app whose template has older tools
+refuses it, so check the tools version `get_sdk_coding_guide` (topic
+`extensions`) reports first; on older tools draw the icon with
+`react-native-svg`.
+
 ## Allowed imports
 
 - **Blockli:** only the tools made for extensions, from the package root:
@@ -129,7 +146,7 @@ Code using any of these sets `toolsVersion: "1.2"`.
     `useSiteMutation`, `useExtensionApi`, `useExtensionTheme`,
     `useExtensionStyles`, `useExtensionNavigation`, `useExtensionStorage`,
     `useExtensionSheet`, `useExtensionToast`, `useExtensionMember`,
-    `ExtensionVideo`, `defineExtension`, and their types;
+    `ExtensionVideo`, `ExtensionIcon`, `defineExtension`, and their types;
   - `@blocklienterprise/core`: `scaleExtensionFontSize`, the theme types, the
     navigation request types, `BLOCKLI_EXTENSION_API_VERSION`, `CptBlockData`
     and `CustomComponentBlockSettings`.

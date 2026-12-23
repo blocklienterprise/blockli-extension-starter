@@ -155,13 +155,15 @@ workouts or bookings API:
   app's own sign-in service (such as Clerk), not the WordPress one, and the
   service is only called while a member is signed in there. In an app where
   members sign in with WordPress, such a service is never called and its hooks
-  return no data. So:
+  report `unavailable` with reason `"not-signed-in"`. So:
   - public data: `auth: "none"`;
   - anything about the signed-in member: a route on the site through
     `useSiteQuery` / `useSiteMutation`, which the site's plugin checks (it can
     call the customer's server itself).
 - Show loading, error and `unavailable` states. `unavailable` means nothing was
-  sent (a bad address or path): show a placeholder, don't hide the section.
+  sent: show a placeholder, don't hide the section. Reason `"invalid-address"`
+  or `"invalid-path"` needs a fix in the code; `"not-signed-in"` needs a sign-in
+  note (`useExtensionNavigation().openSignIn()` when the member is signed out).
 - Never put a secret key in the extension: anything in an app can be read out
   of it.
 

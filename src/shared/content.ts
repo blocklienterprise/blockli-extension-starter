@@ -22,15 +22,18 @@ const ENTITIES: Record<string, string> = {
   "&#8230;": "…",
 };
 
+/** A field's HTML, from either a plain string or WordPress's `{ rendered }`. */
+export function htmlOf(value: unknown): string {
+  return typeof value === "string"
+    ? value
+    : value && typeof value === "object" && typeof (value as { rendered?: unknown }).rendered === "string"
+      ? (value as { rendered: string }).rendered
+      : "";
+}
+
 /** Text without HTML tags, with common entities turned back into characters. */
 export function plainText(value: unknown): string {
-  const raw =
-    typeof value === "string"
-      ? value
-      : value && typeof value === "object" && typeof (value as { rendered?: unknown }).rendered === "string"
-        ? (value as { rendered: string }).rendered
-        : "";
-  return raw
+  return htmlOf(value)
     .replace(/<\/(p|div|h[1-6]|li)>/gi, "\n\n")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<[^>]*>/g, "")
